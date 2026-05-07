@@ -1,0 +1,159 @@
+<!--
+Kitchen scene for MPA simulation.
+
+All geometry is primitive (box/capsule/cylinder) so no mesh assets are required.
+
+Layout (top-down, +x right, +y forward, +z up):
+  - Counter runs along y=-1.2, x=-0.6..0.6, height 0.9 m
+  - Stove sits on counter at x=0.0
+  - Objects (knife, spatula, pan, cup) on counter surface
+  - Human proxy starts at x=0.0, y=-0.7 (in front of counter)
+  - Robot (Stretch proxy) starts at x=1.2, y=0.0 (to the side)
+-->
+<mujoco model="mpa_kitchen">
+
+  <option timestep="0.005" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.4 0.4 0.4" specular="0 0 0"/>
+    <global azimuth="-135" elevation="-25"/>
+  </visual>
+
+  <asset>
+    <material name="floor_mat"  rgba="0.75 0.70 0.60 1"/>
+    <material name="wall_mat"   rgba="0.90 0.88 0.82 1"/>
+    <material name="counter_mat" rgba="0.55 0.45 0.35 1"/>
+    <material name="stove_mat"  rgba="0.20 0.20 0.20 1"/>
+    <material name="flame_mat"  rgba="1.00 0.45 0.05 1"/>
+    <material name="knife_mat"  rgba="0.75 0.75 0.80 1"/>
+    <material name="spatula_mat" rgba="0.60 0.35 0.10 1"/>
+    <material name="pan_mat"    rgba="0.15 0.15 0.15 1"/>
+    <material name="cup_mat"    rgba="0.20 0.45 0.75 1"/>
+    <material name="human_mat"  rgba="0.85 0.65 0.50 1"/>
+    <material name="robot_mat"  rgba="0.20 0.55 0.85 1"/>
+  </asset>
+
+  <worldbody>
+
+    <!-- Lighting -->
+    <light pos="0 0 3.0" dir="0 0 -1" directional="true" diffuse="0.8 0.8 0.8"/>
+    <light pos="-1 -1 2.5" dir="0.3 0.3 -1" directional="false" diffuse="0.4 0.4 0.4"/>
+
+    <!-- Floor -->
+    <geom name="floor" type="plane" size="4 4 0.05" pos="0 0 0" material="floor_mat"/>
+
+    <!-- Walls (back + left + right) -->
+    <geom name="wall_back"  type="box" size="3.0 0.05 1.5" pos="0 -2.0 1.5" material="wall_mat"/>
+    <geom name="wall_left"  type="box" size="0.05 2.0 1.5" pos="-3.0 0 1.5" material="wall_mat"/>
+    <geom name="wall_right" type="box" size="0.05 2.0 1.5" pos=" 3.0 0 1.5" material="wall_mat"/>
+
+    <!-- ── Kitchen counter ── -->
+    <body name="counter" pos="0 -1.2 0">
+      <!-- Counter body -->
+      <geom name="counter_body" type="box" size="0.65 0.35 0.44"
+            pos="0 0 0.44" material="counter_mat" mass="50"/>
+      <!-- Counter top surface (thin slab) -->
+      <geom name="counter_top" type="box" size="0.65 0.35 0.02"
+            pos="0 0 0.90" material="counter_mat" mass="2"/>
+    </body>
+
+    <!-- ── Stove (on counter) ── -->
+    <body name="stove" pos="0.0 -1.2 0.92">
+      <geom name="stove_body" type="box" size="0.25 0.20 0.06"
+            material="stove_mat" mass="8"/>
+      <!-- Burner rings -->
+      <geom name="burner_fl" type="cylinder" size="0.06 0.005"
+            pos="-0.12 0.08 0.065" material="stove_mat" mass="0.1"/>
+      <geom name="burner_fr" type="cylinder" size="0.06 0.005"
+            pos=" 0.12 0.08 0.065" material="stove_mat" mass="0.1"/>
+      <geom name="burner_rl" type="cylinder" size="0.06 0.005"
+            pos="-0.12 -0.08 0.065" material="stove_mat" mass="0.1"/>
+      <geom name="burner_rr" type="cylinder" size="0.06 0.005"
+            pos=" 0.12 -0.08 0.065" material="stove_mat" mass="0.1"/>
+    </body>
+
+    <!-- ── Flame (active burner proxy — toggled by risk scorer) ── -->
+    <!-- Represented as a small orange cone-like cylinder; presence = risk signal -->
+    <body name="flame" pos="0.12 -1.28 1.02">
+      <geom name="flame_geom" type="cylinder" size="0.03 0.04"
+            material="flame_mat" mass="0.001" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- ── Pan (on active burner) ── -->
+    <body name="pan" pos="0.12 -1.28 1.00">
+      <freejoint/>
+      <geom name="pan_body" type="cylinder" size="0.10 0.025"
+            material="pan_mat" mass="0.8"/>
+      <geom name="pan_handle" type="box" size="0.12 0.015 0.008"
+            pos="0.22 0 0" material="pan_mat" mass="0.1"/>
+    </body>
+
+    <!-- ── Knife (on counter, risk object) ── -->
+    <body name="knife" pos="-0.35 -1.2 0.93">
+      <freejoint/>
+      <geom name="knife_blade" type="box" size="0.12 0.012 0.004"
+            material="knife_mat" mass="0.15"/>
+      <geom name="knife_handle" type="box" size="0.06 0.015 0.010"
+            pos="-0.18 0 0" material="spatula_mat" mass="0.05"/>
+    </body>
+
+    <!-- ── Spatula (on counter, need object) ── -->
+    <body name="spatula" pos="0.40 -1.2 0.93">
+      <freejoint/>
+      <geom name="spatula_head" type="box" size="0.06 0.04 0.004"
+            material="spatula_mat" mass="0.08"/>
+      <geom name="spatula_handle" type="box" size="0.12 0.012 0.008"
+            pos="0.18 0 0" material="spatula_mat" mass="0.04"/>
+    </body>
+
+    <!-- ── Cup (on counter, need object) ── -->
+    <body name="cup" pos="-0.50 -1.38 0.94">
+      <freejoint/>
+      <geom name="cup_body" type="cylinder" size="0.035 0.055"
+            material="cup_mat" mass="0.2"/>
+    </body>
+
+    <!-- ── Human proxy (mocap body — kinematically driven, not affected by gravity) ── -->
+    <body name="human" pos="0.0 -0.65 0" mocap="true">
+      <!-- Legs -->
+      <geom name="human_legs" type="capsule" size="0.08" fromto="0 0 0.05 0 0 0.55"
+            material="human_mat" mass="0" contype="0" conaffinity="0"/>
+      <!-- Torso -->
+      <geom name="human_torso" type="capsule" size="0.10" fromto="0 0 0.55 0 0 1.15"
+            material="human_mat" mass="0" contype="0" conaffinity="0"/>
+      <!-- Head -->
+      <geom name="human_head" type="sphere" size="0.12" pos="0 0 1.32"
+            material="human_mat" mass="0" contype="0" conaffinity="0"/>
+      <!-- Right arm (reaching toward counter) -->
+      <geom name="human_arm" type="capsule" size="0.04"
+            fromto="0.08 0 1.05 0.08 -0.35 0.95"
+            material="human_mat" mass="0" contype="0" conaffinity="0"/>
+
+      <!-- Site for tracking human hand position -->
+      <site name="human_hand" pos="0.08 -0.55 0.92" size="0.02"/>
+      <!-- Site for tracking human CoM -->
+      <site name="human_com" pos="0 0 0.85" size="0.02"/>
+    </body>
+
+    <!-- ── Robot proxy (mocap body — kinematically driven) ── -->
+    <body name="robot_base" pos="1.2 -0.8 0" mocap="true">
+      <!-- Mobile base -->
+      <geom name="base_box" type="box" size="0.17 0.17 0.12"
+            pos="0 0 0.12" material="robot_mat" mass="0" contype="0" conaffinity="0"/>
+      <!-- Vertical mast -->
+      <geom name="robot_mast" type="capsule" size="0.04"
+            fromto="0 0 0.24 0 0 1.10" material="robot_mat" mass="0" contype="0" conaffinity="0"/>
+      <!-- Horizontal arm (extends toward counter) -->
+      <geom name="robot_arm" type="box" size="0.25 0.03 0.03"
+            pos="-0.25 0 0.85" material="robot_mat" mass="0" contype="0" conaffinity="0"/>
+      <!-- Gripper -->
+      <geom name="robot_gripper" type="box" size="0.04 0.04 0.02"
+            pos="-0.50 0 0.85" material="robot_mat" mass="0" contype="0" conaffinity="0"/>
+
+      <!-- Site for tracking end-effector -->
+      <site name="robot_ee" pos="-0.54 0 0.85" size="0.03"/>
+    </body>
+
+  </worldbody>
+
+</mujoco>

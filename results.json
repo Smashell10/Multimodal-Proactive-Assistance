@@ -1,0 +1,407 @@
+{
+  "rf_sweep": [
+    {
+      "activity_level": 0.0,
+      "activity_score": 0.0105,
+      "mean_intensity": 0.1254,
+      "variance": 0.0043
+    },
+    {
+      "activity_level": 0.1,
+      "activity_score": 0.0135,
+      "mean_intensity": 0.1263,
+      "variance": 0.0044
+    },
+    {
+      "activity_level": 0.2,
+      "activity_score": 0.0302,
+      "mean_intensity": 0.1287,
+      "variance": 0.0047
+    },
+    {
+      "activity_level": 0.3,
+      "activity_score": 0.0815,
+      "mean_intensity": 0.1321,
+      "variance": 0.0054
+    },
+    {
+      "activity_level": 0.4,
+      "activity_score": 0.1709,
+      "mean_intensity": 0.1359,
+      "variance": 0.0065
+    },
+    {
+      "activity_level": 0.5,
+      "activity_score": 0.288,
+      "mean_intensity": 0.14,
+      "variance": 0.0082
+    },
+    {
+      "activity_level": 0.6,
+      "activity_score": 0.4211,
+      "mean_intensity": 0.1444,
+      "variance": 0.0104
+    },
+    {
+      "activity_level": 0.7,
+      "activity_score": 0.5628,
+      "mean_intensity": 0.149,
+      "variance": 0.0131
+    },
+    {
+      "activity_level": 0.8,
+      "activity_score": 0.7071,
+      "mean_intensity": 0.1537,
+      "variance": 0.0163
+    },
+    {
+      "activity_level": 0.9,
+      "activity_score": 0.85,
+      "mean_intensity": 0.1585,
+      "variance": 0.0201
+    },
+    {
+      "activity_level": 1.0,
+      "activity_score": 0.9892,
+      "mean_intensity": 0.1633,
+      "variance": 0.0243
+    }
+  ],
+  "fusion_grid": [
+    {
+      "visual_condition": "No hazard, no need",
+      "activity_level": 0.0,
+      "activity_score": 0.01,
+      "risk_flag": 0,
+      "risk_label": "LOW",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "No hazard, no need",
+      "activity_level": 0.3,
+      "activity_score": 0.081,
+      "risk_flag": 0,
+      "risk_label": "LOW",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "No hazard, no need",
+      "activity_level": 0.5,
+      "activity_score": 0.288,
+      "risk_flag": 0,
+      "risk_label": "LOW",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "No hazard, no need",
+      "activity_level": 0.7,
+      "activity_score": 0.563,
+      "risk_flag": 0,
+      "risk_label": "LOW",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "No hazard, no need",
+      "activity_level": 0.9,
+      "activity_score": 0.85,
+      "risk_flag": 1,
+      "risk_label": "MEDIUM",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "No hazard, no need",
+      "activity_level": 1.0,
+      "activity_score": 0.989,
+      "risk_flag": 1,
+      "risk_label": "MEDIUM",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "Hazard only (flame)",
+      "activity_level": 0.0,
+      "activity_score": 0.01,
+      "risk_flag": 1,
+      "risk_label": "MEDIUM",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "Hazard only (flame)",
+      "activity_level": 0.3,
+      "activity_score": 0.081,
+      "risk_flag": 1,
+      "risk_label": "MEDIUM",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "Hazard only (flame)",
+      "activity_level": 0.5,
+      "activity_score": 0.288,
+      "risk_flag": 1,
+      "risk_label": "MEDIUM",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "Hazard only (flame)",
+      "activity_level": 0.7,
+      "activity_score": 0.563,
+      "risk_flag": 2,
+      "risk_label": "HIGH",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "Hazard only (flame)",
+      "activity_level": 0.9,
+      "activity_score": 0.85,
+      "risk_flag": 2,
+      "risk_label": "HIGH",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "Hazard only (flame)",
+      "activity_level": 1.0,
+      "activity_score": 0.989,
+      "risk_flag": 2,
+      "risk_label": "HIGH",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "Need only (spatula)",
+      "activity_level": 0.0,
+      "activity_score": 0.01,
+      "risk_flag": 0,
+      "risk_label": "LOW",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "Need only (spatula)",
+      "activity_level": 0.3,
+      "activity_score": 0.081,
+      "risk_flag": 0,
+      "risk_label": "LOW",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "Need only (spatula)",
+      "activity_level": 0.5,
+      "activity_score": 0.288,
+      "risk_flag": 0,
+      "risk_label": "LOW",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "Need only (spatula)",
+      "activity_level": 0.7,
+      "activity_score": 0.563,
+      "risk_flag": 0,
+      "risk_label": "LOW",
+      "need_flag": 1
+    },
+    {
+      "visual_condition": "Need only (spatula)",
+      "activity_level": 0.9,
+      "activity_score": 0.85,
+      "risk_flag": 1,
+      "risk_label": "MEDIUM",
+      "need_flag": 1
+    },
+    {
+      "visual_condition": "Need only (spatula)",
+      "activity_level": 1.0,
+      "activity_score": 0.989,
+      "risk_flag": 1,
+      "risk_label": "MEDIUM",
+      "need_flag": 1
+    },
+    {
+      "visual_condition": "Hazard + need",
+      "activity_level": 0.0,
+      "activity_score": 0.01,
+      "risk_flag": 1,
+      "risk_label": "MEDIUM",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "Hazard + need",
+      "activity_level": 0.3,
+      "activity_score": 0.081,
+      "risk_flag": 1,
+      "risk_label": "MEDIUM",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "Hazard + need",
+      "activity_level": 0.5,
+      "activity_score": 0.288,
+      "risk_flag": 1,
+      "risk_label": "MEDIUM",
+      "need_flag": 0
+    },
+    {
+      "visual_condition": "Hazard + need",
+      "activity_level": 0.7,
+      "activity_score": 0.563,
+      "risk_flag": 2,
+      "risk_label": "HIGH",
+      "need_flag": 1
+    },
+    {
+      "visual_condition": "Hazard + need",
+      "activity_level": 0.9,
+      "activity_score": 0.85,
+      "risk_flag": 2,
+      "risk_label": "HIGH",
+      "need_flag": 1
+    },
+    {
+      "visual_condition": "Hazard + need",
+      "activity_level": 1.0,
+      "activity_score": 0.989,
+      "risk_flag": 2,
+      "risk_label": "HIGH",
+      "need_flag": 1
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": 1,
+      "scenario_name": "Human near stove (HIGH risk)",
+      "human_pos": [
+        0.12,
+        -0.8,
+        0.0
+      ],
+      "human_hand": [
+        0.2,
+        -1.35,
+        0.92
+      ],
+      "flame_pos": [
+        0.12,
+        -1.28,
+        1.02
+      ],
+      "flame_dist": 0.146,
+      "spatula_dist": 0.25,
+      "sim_near_hazard": true,
+      "sim_near_need": true,
+      "sim_need_obj": "spatula",
+      "rf_activity_level": 0.85,
+      "rf_activity_score": 0.779,
+      "visual_risk_obj": [
+        "knife",
+        "flame"
+      ],
+      "visual_need_obj": [
+        "utensil",
+        "spatula"
+      ],
+      "risk_flag": 2,
+      "risk_label": "HIGH",
+      "need_flag": 1,
+      "robot_action": "INTERVENE",
+      "robot_final_pos": [
+        0.12,
+        -0.5,
+        0.0
+      ],
+      "robot_human_dist": 0.3,
+      "reasoning": "Risk objects detected (['knife', 'flame']) AND RF activity elevated (score=0.78 >= 0.4). Human is active near a hazard."
+    },
+    {
+      "scenario_id": 2,
+      "scenario_name": "Human away from counter (LOW risk)",
+      "human_pos": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "human_hand": [
+        0.08,
+        -0.05,
+        0.92
+      ],
+      "flame_pos": [
+        0.12,
+        -1.28,
+        1.02
+      ],
+      "flame_dist": 1.235,
+      "spatula_dist": 1.194,
+      "sim_near_hazard": false,
+      "sim_near_need": false,
+      "sim_need_obj": "",
+      "rf_activity_level": 0.05,
+      "rf_activity_score": 0.011,
+      "visual_risk_obj": [
+        "knife"
+      ],
+      "visual_need_obj": [
+        "utensil"
+      ],
+      "risk_flag": 1,
+      "risk_label": "MEDIUM",
+      "need_flag": 0,
+      "robot_action": "MONITOR",
+      "robot_final_pos": [
+        1.2,
+        -0.8,
+        0.0
+      ],
+      "robot_human_dist": 1.769,
+      "reasoning": "Single-modality risk signal from vision. risk_objects=['knife'], activity_score=0.01."
+    },
+    {
+      "scenario_id": 3,
+      "scenario_name": "Human near spatula (NEED)",
+      "human_pos": [
+        0.4,
+        -0.8,
+        0.0
+      ],
+      "human_hand": [
+        0.48,
+        -1.35,
+        0.92
+      ],
+      "flame_pos": [
+        0.12,
+        -1.28,
+        1.02
+      ],
+      "flame_dist": 0.38,
+      "spatula_dist": 0.17,
+      "sim_near_hazard": true,
+      "sim_near_need": true,
+      "sim_need_obj": "spatula",
+      "rf_activity_level": 0.6,
+      "rf_activity_score": 0.421,
+      "visual_risk_obj": [
+        "knife",
+        "flame"
+      ],
+      "visual_need_obj": [
+        "utensil",
+        "spatula"
+      ],
+      "risk_flag": 2,
+      "risk_label": "HIGH",
+      "need_flag": 1,
+      "robot_action": "INTERVENE",
+      "robot_final_pos": [
+        0.12,
+        -0.5,
+        0.0
+      ],
+      "robot_human_dist": 0.41,
+      "reasoning": "Risk objects detected (['knife', 'flame']) AND RF activity elevated (score=0.42 >= 0.4). Human is active near a hazard."
+    }
+  ],
+  "timing": {
+    "rf_generation_ms": 7.14,
+    "rf_features_ms": 1.98,
+    "visual_detection_ms": 2.17,
+    "sim_render_ms": 203.32,
+    "sim_step_ms": 0.045,
+    "total_perception_ms": 11.29
+  }
+}
